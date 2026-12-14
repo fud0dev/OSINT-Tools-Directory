@@ -8,25 +8,67 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchBar = document.getElementById('searchBar');
     const categoryFilters = document.getElementById('categoryFilters');
     const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const resultsCount = document.getElementById('resultsCount');
+    const emptyState = document.getElementById('emptyState');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+    // Sidebar móvil
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+    const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
 
     // Elementos del Modal
     const toolModal = document.getElementById('toolModal');
     const modalClose = document.getElementById('modalClose');
     const modalTitle = document.getElementById('modalTitle');
+    const modalMeta = document.getElementById('modalMeta');
     const modalDesc = document.getElementById('modalDesc');
     const modalTags = document.getElementById('modalTags');
     const modalLink = document.getElementById('modalLink');
     const modalCopyBtn = document.getElementById('modalCopyBtn');
 
-    // Utilidad para crear URLs amigables (slugs)
     function slugify(text) {
         return text.toString().toLowerCase()
-            .replace(/\s+/g, '-')           
-            .replace(/[^\w\-]+/g, '')       
-            .replace(/\-\-+/g, '-')         
-            .replace(/^-+/, '')             
-            .replace(/-+$/, '');            
+            .replace(/\s+/g, '-')
+            .replace(/[^\w\-]+/g, '')
+            .replace(/\-\-+/g, '-')
+            .replace(/^-+/, '')
+            .replace(/-+$/, '');
     }
+
+    function openSidebar() {
+        sidebar.classList.add('open');
+        sidebarBackdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove('open');
+        sidebarBackdrop.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    if (sidebarToggleBtn) sidebarToggleBtn.addEventListener('click', openSidebar);
+    if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
+    if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebar);
+
+    // Atajo de teclado '/' o Ctrl/Cmd+K para buscar
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (toolModal.classList.contains('active')) closeModal();
+            if (sidebar.classList.contains('open')) closeSidebar();
+            return;
+        }
+
+        const isInputFocused = document.activeElement === searchBar ||
+            ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+
+        if ((e.key === '/' && !isInputFocused) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+            e.preventDefault();
+            searchBar.focus();
+        }
+    });
 
     // Cargar datos
     fetch('data/tools.json')
@@ -36,41 +78,63 @@ document.addEventListener('DOMContentLoaded', () => {
             init();
         })
         .catch(err => {
-            console.error("Error cargando herramientas:", err);
-            allTools = []; 
+            console.error('Error cargando herramientas:', err);
+            allTools = [];
+            if (resultsCount) resultsCount.textContent = '0 herramientas';
         });
 
     function init() {
-        // Ordenar explícitamente por id descendente
         allTools.sort((a, b) => b.id - a.id);
-        
-        // Marcar las top 3 como nuevas
-        for(let i = 0; i < Math.min(3, allTools.length); i++) {
+
+        for (let i = 0; i < Math.min(3, allTools.length); i++) {
             allTools[i].isNew = true;
         }
 
         filteredTools = [...allTools];
         renderCategories();
         renderTools();
-        
-        // Escuchar cambios de URL para los modales
+
         handleHashRoute();
         window.addEventListener('hashchange', handleHashRoute);
     }
 
     function renderCategories() {
-        const categories = ['all', ...new Set(allTools.map(t => t.categoria))];
+        const counts = allTools.reduce((acc, tool) => {
+            const cat = tool.categoria || 'Otros';
+            acc[cat] = (acc[cat] || 0) + 1;
+            return acc;
+        }, {});
+
+        const sortedCategories = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+        const categories = ['all', ...sortedCategories];
+
         categoryFilters.innerHTML = '';
         categories.forEach(cat => {
-            const chip = document.createElement('span');
+            const chip = document.createElement('button');
+            chip.type = 'button';
             chip.className = `chip ${cat === 'all' ? 'active' : ''}`;
-            chip.textContent = cat === 'all' ? 'Todos' : cat;
             chip.dataset.category = cat;
+
+            const label = document.createElement('span');
+            label.className = 'chip-label';
+            label.textContent = cat === 'all' ? 'Todas' : cat;
+
+            const count = document.createElement('span');
+            count.className = 'chip-count';
+            count.textContent = cat === 'all' ? allTools.length : counts[cat];
+
+            chip.appendChild(label);
+            chip.appendChild(count);
+
             chip.addEventListener('click', () => {
                 document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
                 chip.classList.add('active');
                 filterTools();
+                if (window.innerWidth <= 900) {
+                    closeSidebar();
+                }
             });
+
             categoryFilters.appendChild(chip);
         });
     }
@@ -78,12 +142,24 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderTools() {
         mainGrid.innerHTML = '';
         const toolsToShow = filteredTools.slice(0, visibleCount);
-        
-        toolsToShow.forEach(tool => {
-            mainGrid.appendChild(createCard(tool));
+
+        if (resultsCount) {
+            resultsCount.textContent = `${filteredTools.length} ${filteredTools.length === 1 ? 'herramienta' : 'herramientas'}`;
+        }
+
+        if (filteredTools.length === 0) {
+            emptyState.style.display = 'flex';
+            loadMoreBtn.style.display = 'none';
+            return;
+        }
+
+        emptyState.style.display = 'none';
+
+        toolsToShow.forEach((tool, index) => {
+            const cardEl = createCard(tool, index);
+            mainGrid.appendChild(cardEl);
         });
 
-        // Mostrar u ocultar botón de cargar más
         if (visibleCount < filteredTools.length) {
             loadMoreBtn.style.display = 'inline-flex';
         } else {
@@ -96,7 +172,17 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTools();
     });
 
-    function createCard(tool) {
+    if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+            searchBar.value = '';
+            document.querySelectorAll('.chip').forEach(c => {
+                c.classList.toggle('active', c.dataset.category === 'all');
+            });
+            filterTools();
+        });
+    }
+
+    function createCard(tool, index) {
         const slug = slugify(tool.nombre);
         const linkWrapper = document.createElement('a');
         linkWrapper.href = `#${slug}`;
@@ -104,28 +190,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const card = document.createElement('div');
         card.className = 'card';
+        card.style.animationDelay = `${Math.min(index % ITEMS_PER_PAGE, 12) * 22}ms`;
+
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--mouse-x', `${x}%`);
+            card.style.setProperty('--mouse-y', `${y}%`);
+        });
 
         const newBadge = tool.isNew ? '<span class="badge-new">NUEVA</span>' : '';
+        const tagsHtml = (tool.tags || []).map(tag => `<span class="tag">${tag}</span>`).join('');
 
         card.innerHTML = `
-            ${newBadge}
+            <div class="card-top">
+                <span class="card-category">${tool.categoria || 'OSINT'}</span>
+                <div class="card-badges">${newBadge}</div>
+            </div>
             <div class="card-title">
-                ${tool.nombre}
-                <span class="card-arrow">&rarr;</span>
+                <span>${tool.nombre}</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
             </div>
             <div class="card-desc">${tool.descripcion}</div>
-            <div class="card-tags">
-                ${tool.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
-            </div>
+            <div class="card-tags">${tagsHtml}</div>
         `;
-        
+
         linkWrapper.appendChild(card);
         return linkWrapper;
     }
 
     // --- Lógica del Modal y Deep Linking ---
     function handleHashRoute() {
-        const hash = window.location.hash.substring(1); 
+        const hash = window.location.hash.substring(1);
         if (!hash) {
             closeModal();
             return;
@@ -141,30 +238,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openModal(tool) {
         modalTitle.textContent = tool.nombre;
-        modalDesc.textContent = tool.descripcion_larga || tool.descripcion; // Preparado para futuras descripciones largas
-        modalTags.innerHTML = tool.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+        modalDesc.textContent = tool.descripcion_larga || tool.descripcion;
+        modalTags.innerHTML = (tool.tags || []).map(tag => `<span class="tag">${tag}</span>`).join('');
         modalLink.href = tool.url;
-        
+
+        if (modalMeta) {
+            const metaPills = [];
+            if (tool.categoria) {
+                metaPills.push(`<span class="modal-pill accent">${tool.categoria}</span>`);
+            }
+            if (tool.riesgo) {
+                metaPills.push(`<span class="modal-pill">Riesgo: ${tool.riesgo}</span>`);
+            }
+            modalMeta.innerHTML = metaPills.join('');
+        }
+
         modalCopyBtn.onclick = () => {
             const link = window.location.origin + window.location.pathname + '#' + slugify(tool.nombre);
             navigator.clipboard.writeText(link).then(() => {
-                const originalText = modalCopyBtn.textContent;
-                modalCopyBtn.textContent = '✅';
+                const labelSpan = modalCopyBtn.querySelector('span');
+                const originalText = labelSpan ? labelSpan.textContent : modalCopyBtn.textContent;
+                if (labelSpan) {
+                    labelSpan.textContent = 'Enlace copiado';
+                } else {
+                    modalCopyBtn.textContent = 'Enlace copiado';
+                }
                 setTimeout(() => {
-                    modalCopyBtn.textContent = originalText;
+                    if (labelSpan) {
+                        labelSpan.textContent = originalText;
+                    } else {
+                        modalCopyBtn.textContent = originalText;
+                    }
                 }, 2000);
             });
         };
 
         toolModal.classList.add('active');
-        document.body.style.overflow = 'hidden'; 
+        document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
         toolModal.classList.remove('active');
         document.body.style.overflow = '';
         if (window.location.hash) {
-            history.replaceState(null, null, ' '); // Limpia la URL sin recargar
+            history.replaceState(null, null, ' ');
         }
     }
 
@@ -172,51 +289,24 @@ document.addEventListener('DOMContentLoaded', () => {
     toolModal.addEventListener('click', (e) => {
         if (e.target === toolModal) closeModal();
     });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && toolModal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-    // ----------------------------------------
 
     function filterTools() {
-        const searchTerm = searchBar.value.toLowerCase();
-        const activeCategory = document.querySelector('.chip.active').dataset.category;
+        const searchTerm = searchBar.value.toLowerCase().trim();
+        const activeChip = document.querySelector('.chip.active');
+        const activeCategory = activeChip ? activeChip.dataset.category : 'all';
 
         filteredTools = allTools.filter(tool => {
-            const matchesSearch = tool.nombre.toLowerCase().includes(searchTerm) || 
-                                tool.descripcion.toLowerCase().includes(searchTerm) ||
-                                tool.tags.some(t => t.toLowerCase().includes(searchTerm));
+            const matchesSearch = !searchTerm ||
+                tool.nombre.toLowerCase().includes(searchTerm) ||
+                tool.descripcion.toLowerCase().includes(searchTerm) ||
+                (tool.tags || []).some(t => t.toLowerCase().includes(searchTerm));
             const matchesCategory = activeCategory === 'all' || tool.categoria === activeCategory;
             return matchesSearch && matchesCategory;
         });
 
-        visibleCount = ITEMS_PER_PAGE; 
+        visibleCount = ITEMS_PER_PAGE;
         renderTools();
     }
 
     searchBar.addEventListener('input', filterTools);
-
-    // --- Efecto Cyberpunk Typewriter para el subtítulo ---
-    const subtitle = document.getElementById('mainSubtitle');
-    if (subtitle) {
-        const text = subtitle.textContent.trim().replace(/\s+/g, ' '); // Clean HTML spaces
-        subtitle.textContent = '';
-        let charIndex = 0;
-        // Creamos la barra parpadeante
-        subtitle.innerHTML = '<span id="typewriter-cursor">|</span>';
-        const cursor = document.getElementById('typewriter-cursor');
-        
-        function typeWriter() {
-            if (charIndex < text.length) {
-                subtitle.insertBefore(document.createTextNode(text.charAt(charIndex)), cursor);
-                charIndex++;
-                setTimeout(typeWriter, Math.random() * 30 + 10); // Velocidad aleatoria táctica
-            } else {
-                // Al terminar, parpadear unas veces y fijar
-                cursor.style.animation = "blink 1s step-end infinite";
-            }
-        }
-        setTimeout(typeWriter, 500); // Pequeño retraso al cargar
-    }
 });

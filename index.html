@@ -8,71 +8,159 @@
     <meta name="description" content="Directorio corporativo y centralizado de herramientas OSINT automatizado con IA.">
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <!-- Google Fonts: Manrope & Space Mono -->
+    <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header>
-        <div class="logo">
-            <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="38" height="38">
-                <circle cx="50" cy="50" r="25" stroke="#ffffff" stroke-width="8" fill="none" />
-                <line x1="50" y1="12" x2="50" y2="25" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
-                <line x1="50" y1="75" x2="50" y2="88" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
-                <line x1="12" y1="50" x2="25" y2="50" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
-                <line x1="75" y1="50" x2="88" y2="50" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
-                <circle cx="50" cy="50" r="6" fill="#ffffff" />
-            </svg>
-            OSINT Tools Directory
-        </div>
-        <p class="subtitle" id="mainSubtitle">Directorio de herramientas de inteligencia de fuentes abiertas, monitoreado y actualizado
-            mediante procesamiento IA.</p>
-    </header>
+    <div class="app-shell">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-    <div class="controls">
-        <input type="text" id="searchBar" placeholder="Buscar herramientas por nombre, descripción o palabras clave...">
-        <div class="filter-chips" id="categoryFilters">
-            <span class="chip active" data-category="all">Todas</span>
-            <!-- Se llenará dinámicamente -->
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar" aria-label="Categorías de herramientas">
+            <div class="sidebar-header">
+                <a href="#" class="logo">
+                    <span class="logo-mark">
+                        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="22" height="22">
+                            <circle cx="50" cy="50" r="26" stroke="currentColor" stroke-width="8" fill="none" />
+                            <line x1="50" y1="10" x2="50" y2="26" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+                            <line x1="50" y1="74" x2="50" y2="90" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+                            <line x1="10" y1="50" x2="26" y2="50" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+                            <line x1="74" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+                            <circle cx="50" cy="50" r="7" fill="currentColor" />
+                        </svg>
+                    </span>
+                    <span class="logo-text">OSINT<span class="logo-accent">Directory</span></span>
+                </a>
+                <button id="sidebarCloseBtn" class="icon-btn mobile-only" aria-label="Cerrar menú">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sidebar-section-label">Categorías</div>
+            <nav class="sidebar-nav">
+                <div class="filter-chips" id="categoryFilters">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/fud0dev/OSINT-Tools-Directory/issues" class="sidebar-cta" target="_blank" rel="noopener noreferrer">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                    <span>Sugerir herramienta</span>
+                </a>
+                <div class="sidebar-credits">
+                    <span>Mantenido por <strong>fud0dev</strong></span>
+                    <span class="credits-sub">Automatizado con Llama 3</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="sidebarToggleBtn" class="icon-btn mobile-only" aria-label="Abrir categorías">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="searchBar" placeholder="Buscar herramientas por nombre, descripción o etiquetas..." autocomplete="off">
+                        <kbd class="search-kbd" title="Atajo de teclado">/</kbd>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span id="resultsCount" class="results-pill">Cargando...</span>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <section class="hero">
+                    <div class="hero-badge">
+                        <span class="status-dot"></span>
+                        <span>Índice OSINT en tiempo real</span>
+                    </div>
+                    <h1 class="hero-title">OSINT Tools Directory</h1>
+                    <p class="subtitle" id="mainSubtitle">Directorio de herramientas de inteligencia de fuentes abiertas, monitoreado y actualizado mediante procesamiento IA.</p>
+                </section>
+
+                <main class="tool-grid" id="mainGrid">
+                    <!-- Todas las herramientas aquí -->
+                </main>
+
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    <h3>No se encontraron herramientas</h3>
+                    <p>Prueba ajustando los términos de búsqueda o seleccionando otra categoría.</p>
+                    <button id="resetFiltersBtn" class="btn-secondary">Limpiar filtros</button>
+                </div>
+
+                <div class="load-more-wrap">
+                    <button id="loadMoreBtn" class="btn-primary" style="display: none;">Cargar más herramientas</button>
+                </div>
+
+                <footer class="main-footer">
+                    <p>Directorio mantenido por <strong>fud0dev</strong> · Plataforma automatizada con Llama 3</p>
+                    <a href="https://github.com/fud0dev/OSINT-Tools-Directory/issues" class="footer-link" target="_blank" rel="noopener noreferrer">
+                        Añadir una herramienta vía GitHub Issues &rarr;
+                    </a>
+                </footer>
+            </div>
         </div>
     </div>
-
-
-
-    <main class="tool-grid" id="mainGrid">
-        <!-- Todas las herramientas aquí -->
-    </main>
-
-    <div style="text-align: center; margin: 3rem 0;">
-        <button id="loadMoreBtn" class="btn-primary" style="display: none;">Cargar Más Herramientas</button>
-    </div>
-
-    <footer>
-        <div class="footer-content">
-            <p>Directorio mantenido por <strong>fud0dev</strong></p>
-            <p class="sub-footer">Plataforma automatizada con Llama 3.</p>
-            <a href="https://github.com/fud0dev/OSINT-Tools-Directory/issues" class="footer-link" target="_blank">Añadir
-                una herramienta vía GitHub Issues &rarr;</a>
-        </div>
-    </footer>
 
     <!-- Modal Overlay -->
-    <div id="toolModal" class="modal-overlay">
+    <div id="toolModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-container">
             <div class="modal-header">
-                <h3 id="modalTitle">Tool Name</h3>
-                <button class="modal-close" id="modalClose">&times;</button>
+                <div class="modal-title-group">
+                    <div class="modal-meta" id="modalMeta"></div>
+                    <h3 id="modalTitle">Tool Name</h3>
+                </div>
+                <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
             </div>
             <div class="modal-body">
                 <p id="modalDesc" class="modal-desc"></p>
                 <div id="modalTags" class="card-tags"></div>
             </div>
             <div class="modal-footer">
-                <a href="#" id="modalLink" target="_blank" class="btn-primary">Visitar Repositorio 🚀</a>
-                <button id="modalCopyBtn" class="btn-secondary">🔗 Copiar Enlace</button>
+                <a href="#" id="modalLink" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    <span>Visitar Repositorio</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+                <button id="modalCopyBtn" class="btn-secondary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copiar Enlace</span>
+                </button>
             </div>
         </div>
     </div>
