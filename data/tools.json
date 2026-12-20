@@ -325,19 +325,6 @@
     ]
   },
   {
-    "id": 30,
-    "nombre": "IMGINN.IO",
-    "url": "https://imginn.io/",
-    "descripcion": "View and download all public Instagram content in one place.",
-    "categoria": "Instagram",
-    "riesgo": "🟢 Low",
-    "tags": [
-      "Media",
-      "Instagram",
-      "Downloader"
-    ]
-  },
-  {
     "id": 31,
     "nombre": "INSTAHUNT",
     "url": "https://instahunt.huntintel.io/",
@@ -10319,5 +10306,395 @@
       "OSINT"
     ],
     "fecha_agregado": "2026-08-17"
+  },
+  {
+    "id": 952,
+    "nombre": "FofaGraph",
+    "url": "https://github.com/xunmint/FofaGraph",
+    "descripcion": "Interactive graph tool for FOFA asset correlation and automated multi-hop pivoting, enabling rapid infrastructure mapping. Built on the FOFA API, it facilitates autonomous tracing of digital assets across the internet.",
+    "categoria": "GitHub",
+    "tags": [
+      "FOFA",
+      "graph",
+      "pivoting"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 953,
+    "nombre": "haveibeenartexed",
+    "url": "https://github.com/ferlosec/haveibeenartexed",
+    "descripcion": "Scanner that detects ARTEX indicators and agentic intrusion traces in web server logs and host systems.",
+    "categoria": "General OSINT",
+    "tags": [
+      "ARTEX",
+      "intrusion",
+      "logs"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 954,
+    "nombre": "doxed-as-a-service",
+    "url": "https://github.com/Isonimus/doxed-as-a-service",
+    "descripcion": "The tool automates the gathering of publicly available personal data to facilitate thorough exposure assessments, enabling enterprises to proactively identify and mitigate data breaches.",
+    "categoria": "General OSINT",
+    "tags": [
+      "doxing",
+      "OSINT",
+      "data-breach"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 955,
+    "nombre": "Lattice",
+    "url": "https://github.com/condusing/Lattice",
+    "descripcion": "Self-hosted OSINT workbench that merges usernames, emails, phones, IPs/domains, and crypto lookups into a unified entity graph.",
+    "categoria": "General OSINT",
+    "tags": [
+      "OSINT",
+      "entity-graph",
+      "self-hosted"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 956,
+    "nombre": "Overhear",
+    "url": "https://github.com/ignacy-d/Overhear",
+    "descripcion": "Overhear is a Chrome MV3 extension that transcribes spoken content in real‑time, translates it via DeepL or LLMs, and reads it aloud with customizable volume controls.",
+    "categoria": "Other",
+    "tags": [
+      "browser-extension",
+      "speech-to-text",
+      "translation"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 957,
+    "nombre": "BugStrike",
+    "url": "https://github.com/huzaifa818/BugStrike",
+    "descripcion": "BugStrike is a multi‑agent AI framework that automates security testing on Kali Linux, featuring coordinated agents, a blackboard communication system, and automated false‑positive verification.",
+    "categoria": "GitHub",
+    "tags": [
+      "AI security",
+      "Kali Linux",
+      "automation"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 958,
+    "nombre": "erin-weinberg",
+    "url": "https://github.com/hellstation/erin-weinberg",
+    "descripcion": "A local, browser-based diagramming and investigation editor that stores projects on the user's machine.",
+    "categoria": "GitHub",
+    "tags": [
+      "diagramming",
+      "browser-based",
+      "offline"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 959,
+    "nombre": "distributed-rf-osint",
+    "url": "https://github.com/J-Messina-OSINT/distributed-rf-osint",
+    "descripcion": "Distributed-RF-OSINT is a multi‑node RF OSINT platform built with RTL‑SDR and SHARI PiHatV for resilient data collection across amateur radio networks. It integrates Tailscale for secure networking and Starlink for satellite connectivity.",
+    "categoria": "General OSINT",
+    "tags": [
+      "RF OSINT",
+      "RTL‑SDR",
+      "Tailscale"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 960,
+    "nombre": "OSINT-TOOL",
+    "url": "https://github.com/codeonexain/OSINT-TOOL",
+    "descripcion": "OSINT-TOOL is a Python-based unified platform for gathering and correlating OSINT data.",
+    "categoria": "General OSINT",
+    "tags": [
+      "osint",
+      "python",
+      "intelligence"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 961,
+    "nombre": "vantage",
+    "url": "https://github.com/FlinnZee/vantage",
+    "descripcion": "Vantage is an OSINT link-analysis workbench that visualizes connections between emails, usernames, IPs, domains, phone numbers, and crypto wallets using free, keyless data sources. Built with Tauri, React, and FastAPI, it provides a desktop graph for investigative analysis.",
+    "categoria": "General OSINT",
+    "tags": [
+      "link-analysis",
+      "OSINT",
+      "graph"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 962,
+    "nombre": "PostSafe",
+    "url": "https://github.com/Claniel/PostSafe",
+    "descripcion": "A lightweight, offline tool that analyzes images for sensitive data such as GPS coordinates, addresses, street signs, phone numbers, and faces, and automatically blurs them before posting.",
+    "categoria": "General OSINT",
+    "tags": [
+      "photo privacy",
+      "metadata removal",
+      "offline tool"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 963,
+    "nombre": "DorkHunter",
+    "url": "https://github.com/MrAlexander0007/DorkHunter",
+    "descripcion": "A Python tool that generates 367 domain-specific dorks across search engines and data platforms, providing real API results for bug bounty reconnaissance.",
+    "categoria": "General OSINT",
+    "tags": [
+      "dorking",
+      "search",
+      "bug-bounty"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 964,
+    "nombre": "planetear-ios",
+    "url": "https://github.com/DiamondInternet/planetear-ios",
+    "descripcion": "PlanetEar delivers a real‑time 3D Earth visualization on iOS and macOS, showcasing live aircraft, ships, satellites, earthquakes, weather, and 80,000+ camera feeds without the need for API keys or servers.",
+    "categoria": "GitHub",
+    "tags": [
+      "3D Earth",
+      "Live data",
+      "Open-source"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 965,
+    "nombre": "crawlkit",
+    "url": "https://github.com/fatedawn/crawlkit",
+    "descripcion": "CrawlKit is a configuration-driven web scraper that supports both anonymous and authenticated browsing, extracting, reporting, and querying data into SQLite.",
+    "categoria": "GitHub",
+    "tags": [
+      "web scraping",
+      "OSINT",
+      "SQLite"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 966,
+    "nombre": "ScoutOSINT",
+    "url": "https://github.com/abeb021/ScoutOSINT",
+    "descripcion": "ScoutOSINT harnesses AI agents to streamline OSINT gathering, transforming manual digging into an automated, efficient workflow.",
+    "categoria": "General OSINT",
+    "tags": [
+      "AI",
+      "OSINT",
+      "automation"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 967,
+    "nombre": "hacking-tools",
+    "url": "https://github.com/hackingtools-ai/hacking-tools",
+    "descripcion": "Curated list of 280+ hacking and cybersecurity tools across 20 categories, automatically updated with one‑line summaries, pricing, and open‑source status.",
+    "categoria": "GitHub",
+    "tags": [
+      "hacking",
+      "cybersecurity",
+      "tool-list"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 968,
+    "nombre": "employer-vetting",
+    "url": "https://github.com/xiaciyiding24/employer-vetting",
+    "descripcion": "A free, open-source tool that performs due diligence on job offers, assessing 13 risk dimensions across 17 employer categories.",
+    "categoria": "GitHub",
+    "tags": [
+      "JobVetting",
+      "RiskAssessment",
+      "OpenSource"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 969,
+    "nombre": "x-osint",
+    "url": "https://github.com/Infinity-X202/x-osint",
+    "descripcion": "X OSINT v1.2 is a Kali-ready command‑line interface that aggregates email, DNS, IP, SSL, domain intelligence, and local reports into a single terminal. It supports authorized OSINT investigations with a streamlined workflow.",
+    "categoria": "General OSINT",
+    "tags": [
+      "OSINT",
+      "CLI",
+      "Kali"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 970,
+    "nombre": "ai-influence-ops-tracker",
+    "url": "https://github.com/andyherbin/ai-influence-ops-tracker",
+    "descripcion": "Dataset of 42 AI-enabled covert influence operations (2024‑2026) coded from public threat reports, including a codebook, analysis notebook, and an early‑warning scorecard.",
+    "categoria": "GitHub",
+    "tags": [
+      "AI",
+      "InfluenceOps",
+      "Dataset"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 971,
+    "nombre": "Web-Crawler-GUI",
+    "url": "https://github.com/BaranBasar/Web-Crawler-GUI",
+    "descripcion": "Matrix-themed desktop web crawler using Python, Tkinter, BeautifulSoup4, and multi-threading for efficient recursive crawling.",
+    "categoria": "GitHub",
+    "tags": [
+      "web crawler",
+      "GUI",
+      "Python"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 972,
+    "nombre": "nos-eye",
+    "url": "https://github.com/Nosvemos/nos-eye",
+    "descripcion": "Evidence-based OSINT tool that gathers information on domains, IPs, usernames, and email addresses, preserving source, timestamp, and confidence for each finding.",
+    "categoria": "General OSINT",
+    "tags": [
+      "OSINT",
+      "Evidence-based",
+      "Data aggregation"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 973,
+    "nombre": "lookalike-variants",
+    "url": "https://github.com/impostro/lookalike-variants",
+    "descripcion": "Generate lookalike-domain variants for brand-protection triage.",
+    "categoria": "GitHub",
+    "tags": [
+      "typosquatting",
+      "homoglyph",
+      "brand-protection"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 974,
+    "nombre": "cve-poc-engine",
+    "url": "https://github.com/dhabaleshwar/cve-poc-engine",
+    "descripcion": "A command‑line utility that aggregates public CVE exploits, proofs of concept, and write‑ups from 29 sources without requiring API keys, enabling rapid threat hunting.",
+    "categoria": "General OSINT",
+    "tags": [
+      "CVE",
+      "exploit search",
+      "proof of concept"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 975,
+    "nombre": "shiprs-yolo-obb",
+    "url": "https://github.com/mymadhavyadav07/shiprs-yolo-obb",
+    "descripcion": "Fine-tuned YOLOv6 OBB model trained on ShipRSImageNet for detecting and classifying 50 ship types in satellite imagery, achieving 0.794 mAP@50. The model was trained entirely on Kaggle's free T4 GPUs.",
+    "categoria": "GitHub",
+    "tags": [
+      "ship detection",
+      "YOLO",
+      "satellite imagery"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 976,
+    "nombre": "alumnider",
+    "url": "https://github.com/Knowasiak/alumnider",
+    "descripcion": "Alumnider retrieves notable alumni from any university worldwide, delivering current role, seniority, location, and verified contact details sourced from nine public databases. It operates with minimal AI token consumption across platforms such as Claude Code, Codex, Cursor, and Gemini CLI.",
+    "categoria": "General OSINT",
+    "tags": [
+      "alumni-search",
+      "public-data",
+      "AI-light"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 977,
+    "nombre": "sherlock-rs",
+    "url": "https://github.com/ashhal-kaleem/sherlock-rs",
+    "descripcion": "Rust reimplementation of Sherlock for locating user accounts across 481 social networks.",
+    "categoria": "General OSINT",
+    "tags": [
+      "Rust",
+      "OSINT",
+      "social-media"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 978,
+    "nombre": "elnor",
+    "url": "https://github.com/parththakkarpn/elnor",
+    "descripcion": "A local‑first desktop forensics workstation that extracts and verifies WhatsApp and Telegram data with SHA‑256 chain of custody, offline OCR, voice translation, and AI triage.",
+    "categoria": "General OSINT",
+    "tags": [
+      "forensics",
+      "messaging",
+      "WhatsApp"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 979,
+    "nombre": "n0perm-sentinel",
+    "url": "https://github.com/bx1x0/n0perm-sentinel",
+    "descripcion": "An AI‑powered security assessment platform that orchestrates 222 cyber tools for authorized pentesting, vulnerability discovery, and research, enforcing strict scope, human approval, and evidence‑based reporting.",
+    "categoria": "Other",
+    "tags": [
+      "AI security",
+      "pentesting",
+      "tool automation"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 980,
+    "nombre": "osinttoys",
+    "url": "https://github.com/osintcommunity/osinttoys",
+    "descripcion": "OSINTToys is a cross‑platform tool that concurrently runs multiple OSINT utilities, combining username discovery, digital footprint analysis, and cross‑platform intelligence gathering. It simplifies complex reconnaissance workflows for analysts.",
+    "categoria": "General OSINT",
+    "tags": [
+      "OSINT",
+      "Reconnaissance",
+      "Automation"
+    ],
+    "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 981,
+    "nombre": "damage-spotter",
+    "url": "https://github.com/Ghongha007/damage-spotter",
+    "descripcion": "A browser-based tool that compares pre- and post-disaster satellite imagery to highlight and quantify damage. It supports rapid assessment of natural disaster impact for emergency responders and planners.",
+    "categoria": "GitHub",
+    "tags": [
+      "satellite imagery",
+      "damage assessment",
+      "disaster response"
+    ],
+    "fecha_agregado": "2026-12-20"
   }
 ]
