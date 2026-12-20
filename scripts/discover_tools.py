@@ -96,7 +96,7 @@ def main():
                 "id": new_id,
                 "nombre": analysis['nombre'],
                 "url": url,
-                "descripcion": analysis['descripcion_es'],
+                "descripcion": analysis.get('descripcion_en') or analysis.get('descripcion_es') or analysis.get('descripcion', ''),
                 "categoria": analysis['categoria'],
                 "tags": analysis['tags'],
                 "fecha_agregado": datetime.now().strftime('%Y-%m-%d')

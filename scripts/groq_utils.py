@@ -16,23 +16,23 @@ def get_tool_analysis(api_key, repo_info):
     model_id = "llama-3.3-70b-versatile"
     
     prompt = f"""
-    Eres un experto en ciberseguridad y OSINT. Tu tarea es analizar una herramienta encontrada en GitHub y formatearla para un directorio profesional.
+    You are a cybersecurity and OSINT expert. Your task is to analyze a tool found on GitHub or the web and format it for a professional directory.
     
-    INFORMACIÓN DE LA HERRAMIENTA:
-    Nombre: {repo_info.get('name')}
+    TOOL INFORMATION:
+    Name: {repo_info.get('name')}
     URL: {repo_info.get('url')}
-    Descripción original: {repo_info.get('description')}
+    Original description: {repo_info.get('description')}
     
-    TAREAS:
-    1. Traduce la descripción al español de forma profesional y concisa (máximo 2 frases).
-    2. Categoriza la herramienta en UNA de estas categorías: [GitHub, LinkedIn, Instagram, Twitter, Facebook, Snapchat, Reddit, Pinterest, OSINT General, Otros].
-    3. Sugiere 3 tags cortos en español.
+    TASKS:
+    1. Write a concise, professional description in English (maximum 2 sentences).
+    2. Categorize the tool into ONE of these categories: [GitHub, LinkedIn, Instagram, Twitter, Facebook, Snapchat, Reddit, Pinterest, General OSINT, Other].
+    3. Suggest 3 short tags in English.
 
-    REGLA: Devuelve ÚNICAMENTE un objeto JSON con esta estructura exacta:
+    RULE: Return ONLY a JSON object with this exact structure:
     {{
-        "nombre": "nombre",
-        "descripcion_es": "descripción traducida",
-        "categoria": "Categoría elegida",
+        "nombre": "name",
+        "descripcion_en": "concise English description",
+        "categoria": "Chosen category",
         "tags": ["tag1", "tag2", "tag3"]
     }}
     """
@@ -49,6 +49,6 @@ def get_tool_analysis(api_key, repo_info):
             
         except Exception as e:
             time.sleep(2 ** attempt)
-            print(f"Error en Groq (Intento {attempt+1}): {str(e)}")
+            print(f"Groq error (Attempt {attempt+1}): {str(e)}")
                 
     return None

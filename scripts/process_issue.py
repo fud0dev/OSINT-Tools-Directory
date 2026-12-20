@@ -40,11 +40,11 @@ def main():
         print(f"La herramienta ya existe en la base de datos con ID {existing_urls[url.lower()]}.")
         sys.exit(0)
 
-    # Para process_issue no tenemos el nombre previo, lo dejamos vacio para que Groq lo infiera o extraiga.
+    # For process_issue we don't have a prior name, so let Groq infer or extract it.
     analysis = get_tool_analysis(GROQ_API_KEY, {
-        'name': "Herramienta a determinar por IA",
+        'name': "Tool to be determined by AI",
         'url': url,
-        'description': "Por favor, infiere la descripcion examinando la URL en tu conocimiento."
+        'description': "Please infer the description by examining the URL."
     })
 
     if analysis:
@@ -53,8 +53,8 @@ def main():
             "id": new_id,
             "nombre": analysis.get('nombre', 'Unknown Tool'),
             "url": url,
-            "descripcion": analysis.get('descripcion_es', 'Sin descripción'),
-            "categoria": analysis.get('categoria', 'Otros'),
+            "descripcion": analysis.get('descripcion_en') or analysis.get('descripcion_es') or 'No description',
+            "categoria": analysis.get('categoria', 'Other'),
             "tags": analysis.get('tags', []),
             "fecha_agregado": datetime.now().strftime('%Y-%m-%d')
         }
