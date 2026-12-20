@@ -27,6 +27,9 @@ jobs:
         run: |
           pip install requests feedparser groq
 
+      - name: Prune Dead Links
+        run: python scripts/prune_dead_links.py
+
       - name: Run Autodiscovery Script
         run: python scripts/discover_tools.py
         env:
