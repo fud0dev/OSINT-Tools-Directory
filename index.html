@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OSINT Tools Directory</title>
-    <meta name="description" content="Directorio corporativo y centralizado de herramientas OSINT automatizado con IA.">
+    <meta name="description" content="Centralized, AI-automated directory of OSINT tools.">
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -21,7 +21,7 @@
         <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
         <!-- Sidebar -->
-        <aside id="sidebar" class="sidebar" aria-label="Categorías de herramientas">
+        <aside id="sidebar" class="sidebar" aria-label="Tool categories">
             <div class="sidebar-header">
                 <a href="#" class="logo">
                     <span class="logo-mark">
@@ -36,7 +36,7 @@
                     </span>
                     <span class="logo-text">OSINT<span class="logo-accent">Directory</span></span>
                 </a>
-                <button id="sidebarCloseBtn" class="icon-btn mobile-only" aria-label="Cerrar menú">
+                <button id="sidebarCloseBtn" class="icon-btn mobile-only" aria-label="Close menu">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -44,10 +44,10 @@
                 </button>
             </div>
 
-            <div class="sidebar-section-label">Categorías</div>
+            <div class="sidebar-section-label">Categories</div>
             <nav class="sidebar-nav">
                 <div class="filter-chips" id="categoryFilters">
-                    <!-- Se llenará dinámicamente -->
+                    <!-- Populated dynamically -->
                 </div>
             </nav>
 
@@ -58,11 +58,11 @@
                         <line x1="12" y1="8" x2="12" y2="16"></line>
                         <line x1="8" y1="12" x2="16" y2="12"></line>
                     </svg>
-                    <span>Sugerir herramienta</span>
+                    <span>Suggest a tool</span>
                 </a>
                 <div class="sidebar-credits">
-                    <span>Mantenido por <strong>fud0dev</strong></span>
-                    <span class="credits-sub">Automatizado con Llama 3</span>
+                    <span>Maintained by <strong>fud0dev</strong></span>
+                    <span class="credits-sub">Automated with Llama 3</span>
                 </div>
             </div>
         </aside>
@@ -71,7 +71,7 @@
         <div class="main-wrapper">
             <header class="topbar">
                 <div class="topbar-left">
-                    <button id="sidebarToggleBtn" class="icon-btn mobile-only" aria-label="Abrir categorías">
+                    <button id="sidebarToggleBtn" class="icon-btn mobile-only" aria-label="Open categories">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="3" y1="6" x2="21" y2="6"></line>
                             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -83,12 +83,12 @@
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="text" id="searchBar" placeholder="Buscar herramientas por nombre, descripción o etiquetas..." autocomplete="off">
-                        <kbd class="search-kbd" title="Atajo de teclado">/</kbd>
+                        <input type="text" id="searchBar" placeholder="Search tools by name, description, or tags..." autocomplete="off">
+                        <kbd class="search-kbd" title="Keyboard shortcut">/</kbd>
                     </div>
                 </div>
                 <div class="topbar-right">
-                    <span id="resultsCount" class="results-pill">Cargando...</span>
+                    <span id="resultsCount" class="results-pill">Loading...</span>
                 </div>
             </header>
 
@@ -96,14 +96,14 @@
                 <section class="hero">
                     <div class="hero-badge">
                         <span class="status-dot"></span>
-                        <span>Índice OSINT en tiempo real</span>
+                        <span>Real-time OSINT index</span>
                     </div>
                     <h1 class="hero-title">OSINT Tools Directory</h1>
-                    <p class="subtitle" id="mainSubtitle">Directorio de herramientas de inteligencia de fuentes abiertas, monitoreado y actualizado mediante procesamiento IA.</p>
+                    <p class="subtitle" id="mainSubtitle">Open-source intelligence tools directory, monitored and updated through AI processing.</p>
                 </section>
 
                 <main class="tool-grid" id="mainGrid">
-                    <!-- Todas las herramientas aquí -->
+                    <!-- All tools here -->
                 </main>
 
                 <div id="emptyState" class="empty-state" style="display: none;">
@@ -112,19 +112,19 @@
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         <line x1="8" y1="11" x2="14" y2="11"></line>
                     </svg>
-                    <h3>No se encontraron herramientas</h3>
-                    <p>Prueba ajustando los términos de búsqueda o seleccionando otra categoría.</p>
-                    <button id="resetFiltersBtn" class="btn-secondary">Limpiar filtros</button>
+                    <h3>No tools found</h3>
+                    <p>Try adjusting your search terms or selecting another category.</p>
+                    <button id="resetFiltersBtn" class="btn-secondary">Clear filters</button>
                 </div>
 
                 <div class="load-more-wrap">
-                    <button id="loadMoreBtn" class="btn-primary" style="display: none;">Cargar más herramientas</button>
+                    <button id="loadMoreBtn" class="btn-primary" style="display: none;">Load more tools</button>
                 </div>
 
                 <footer class="main-footer">
-                    <p>Directorio mantenido por <strong>fud0dev</strong> · Plataforma automatizada con Llama 3</p>
+                    <p>Directory maintained by <strong>fud0dev</strong> · Automated platform powered by Llama 3</p>
                     <a href="https://github.com/fud0dev/OSINT-Tools-Directory/issues" class="footer-link" target="_blank" rel="noopener noreferrer">
-                        Añadir una herramienta vía GitHub Issues &rarr;
+                        Add a tool via GitHub Issues &rarr;
                     </a>
                 </footer>
             </div>
@@ -139,7 +139,7 @@
                     <div class="modal-meta" id="modalMeta"></div>
                     <h3 id="modalTitle">Tool Name</h3>
                 </div>
-                <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+                <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
                 <p id="modalDesc" class="modal-desc"></p>
@@ -147,7 +147,7 @@
             </div>
             <div class="modal-footer">
                 <a href="#" id="modalLink" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                    <span>Visitar Repositorio</span>
+                    <span>Visit Repository</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                         <polyline points="15 3 21 3 21 9"></polyline>
@@ -159,7 +159,7 @@
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                     </svg>
-                    <span>Copiar Enlace</span>
+                    <span>Copy Link</span>
                 </button>
             </div>
         </div>

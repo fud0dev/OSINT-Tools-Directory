@@ -1,7 +1,7 @@
 <div align="center">
   <img src="favicon.svg" alt="OSINT Radar" width="100"/>
   <h1>OSINT Tools Directory</h1>
-  <p><em>Directorio táctico de herramientas de inteligencia de fuentes abiertas (OSINT), actualizado y curado mediante Inteligencia Artificial.</em></p>
+  <p><em>A tactical directory of Open-Source Intelligence (OSINT) tools, continuously updated and curated using Artificial Intelligence.</em></p>
   
   [![Cyberpunk UI](https://img.shields.io/badge/UX/UI-Cyberpunk_OSINT-00f0ff?style=for-the-badge&logoColor=050505)]()
   [![AI Engine](https://img.shields.io/badge/AI_Engine-Llama3-00f0ff?style=for-the-badge&logoColor=050505)]()
@@ -11,45 +11,45 @@
 <br/>
 
 <div align="center">
-  <h3><strong><a href="https://fud0dev.github.io/OSINT-Tools-Directory/">👉 ACCEDER A LA PLATAFORMA EN VIVO 👈</a></strong></h3>
+  <h3><strong><a href="https://fud0dev.github.io/OSINT-Tools-Directory/">👉 ACCESS THE LIVE PLATFORM 👈</a></strong></h3>
 </div>
 
 <br/>
 
-> **Estado**: Red de monitorización activa y procesando herramientas de forma constante.
+> **Status**: Active monitoring network continuously processing and indexing tools.
 
 ---
 
-## 🚨 🤝 CÓMO CONTRIBUIR (¡Únete al Radar!)
+## 🚨 🤝 HOW TO CONTRIBUTE (Join the Radar!)
 
-**¡El verdadero poder del OSINT reside en la inteligencia colectiva y colaborativa!**  
-Este directorio se nutre todos los días del descubrimiento de toda la comunidad. Si has desarrollado o, simplemente, conoces un buen script de ciberseguridad, un repositorio inusual, un portal geolocalizador o una utilidad web que no tenemos mapeada aquí, introducirla en nuestro radar es hiper sencillo:
+**The true power of OSINT lies in collective, collaborative intelligence!**  
+This directory grows every day thanks to community discoveries. If you've built—or simply know of—a solid cybersecurity script, an unusual repository, a geolocation portal, or a web utility that isn't mapped here yet, adding it to our radar is super simple:
 
-1. Visita la pestaña lateral **[Issues](https://github.com/fud0dev/OSINT-Tools-Directory/issues)** de este repositorio.
-2. Abre un **Nuevo Issue** mencionando el nombre de la herramienta y pegando la URL oficial. No hace falta que escribas biblias ni la categorices tú mismo.
-3. **El Sistema Autónomo actuará:** En cuanto el administrador autorice en seguridad el enlace, las rutinas de nuestra **Inteligencia Artificial** extraerán todos los datos reales (traducción, resúmenes, categorías tácticas y etiquetas) y crearán la tarjeta de la forma más elegante posible. 
-4. Segundos después tu contribución engrosará la base de datos brillando frente a los cientos de usuarios con el rango especial de `"NUEVA"`.
+1. Visit the **[Issues](https://github.com/fud0dev/OSINT-Tools-Directory/issues)** tab of this repository.
+2. Open a **New Issue** mentioning the tool's name and pasting its official URL. No need to write long descriptions or categorize it yourself.
+3. **The Autonomous System takes over:** As soon as the maintainer approves the link for safety, our **Artificial Intelligence** pipeline extracts the real details (translation, summaries, tactical categories, and tags) and builds the tool card cleanly.
+4. Seconds later, your contribution joins the database, highlighted to hundreds of users with the special `"NEW"` badge.
 
 > [!IMPORTANT]  
-> **Ayúdanos a mapear todas las vulnerabilidades y datos globales abriendo un Issue ahora mismo si crees que falta una herramienta vital.**
+> **Help us map global vulnerabilities and open-source intelligence resources by opening an Issue right now if you think a vital tool is missing.**
 
 ---
 
-## 🌐 Visión General de la Plataforma
+## 🌐 Platform Overview
 
-Bienvenido a *OSINT Tools Directory*. No estás ante la típica lista aburrida de enlaces de texto plano; estás operando una **plataforma interactiva, corporativa y autónoma**.
+Welcome to *OSINT Tools Directory*. This isn't your typical boring plain-text list of links; you are operating an **interactive, corporate-grade, autonomous platform**.
 
-El proyecto nace diseñado enteramente para investigadores, analistas de The Intelligence Community (IC), ciberseguridad, periodistas independientes y entusiastas de toda clase sobre el mundo Open Source. Nuestra misión es frenar el caos de la sobreinformación elaborando un punto de encuentro organizado, filtrado instantáneamente y diseñado estéticamente limpio mediante un modo escáner estricto.
+The project was built from the ground up for researchers, Intelligence Community (IC) analysts, cybersecurity professionals, independent journalists, and Open Source enthusiasts of all kinds. Our mission is to cut through information overload by providing an organized, instantaneously filterable hub with a clean, scanner-focused interface.
 
-### ¿Qué tiene de especial operar en esta red?
+### What makes operating on this network special?
 
-- 🧠 **Curation automatizada**: No picamos descripciones a mano. Nuestro modelo de IA escudriña y formatea las aptitudes precisas de lo que permite hacer cada repositorio al momento de ser captado para que lo entiendas en una simple lectura rápida.
-- 🎯 **Enrutamiento Instantáneo**: No hay cargas lentas por base de datos saturada, las búsquedas son renderizaciones locales ultrarrápidas y categorizadas asíncronamente con Vanilla JS.
-- 🔗 **Deep-Linking Parametrizado**: Haz tu inteligencia cooperativa. Copia los links que genera cada panel de detalle de la plataforma (ej. `.../#sherlock`) envíaselo a tus pares y, al clickarlo, se autodesplegará y fijará la pantalla en esa herramienta concreta.
-- ⚙️ **Conexión Abierta (Free API)**: ¿Eres desarrollador y la web se te queda pequeña? No hace falta intentar realizar web scraping. La ingesta es cruda y transparente y tienes disponible todo el material vivo actualizándose consumiendo directamente en tu código el recurso base: `/data/tools.json`.
+- 🧠 **Automated Curation**: We don't write descriptions by hand. Our AI model analyzes and formats the exact capabilities of each repository the moment it's ingested, so you can understand what it does in a quick glance.
+- 🎯 **Instant Routing**: No slow queries against a bloated database—searches are ultra-fast local renders, asynchronously categorized with Vanilla JS.
+- 🔗 **Parameterized Deep-Linking**: Make your intelligence collaborative. Copy the direct link generated by any tool's detail panel (e.g., `.../#sherlock`), send it to your peers, and clicking it will automatically open and focus on that exact tool.
+- ⚙️ **Open Connection (Free API)**: Are you a developer and the web UI isn't enough? No need to scrape the site. Ingestion is raw and transparent, and you can consume the live, continuously updated dataset directly in your code via `/data/tools.json`.
 
 <p align="center">
   <br>
-  <sub>Concepto y Mantenimiento de Infraestructura de datos en las sombras por <strong>fud0dev</strong>.</sub><br>
-  <sub>Desplegado bajo el modelo transparente de Código Abierto.</sub>
+  <sub>Concept and data infrastructure maintained in the shadows by <strong>fud0dev</strong>.</sub><br>
+  <sub>Deployed under the transparent Open Source model.</sub>
 </p>

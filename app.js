@@ -12,13 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const emptyState = document.getElementById('emptyState');
     const resetFiltersBtn = document.getElementById('resetFiltersBtn');
 
-    // Sidebar móvil
+    // Mobile sidebar
     const sidebar = document.getElementById('sidebar');
     const sidebarBackdrop = document.getElementById('sidebarBackdrop');
     const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
     const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
 
-    // Elementos del Modal
+    // Modal elements
     const toolModal = document.getElementById('toolModal');
     const modalClose = document.getElementById('modalClose');
     const modalTitle = document.getElementById('modalTitle');
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
     if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebar);
 
-    // Atajo de teclado '/' o Ctrl/Cmd+K para buscar
+    // Keyboard shortcut '/' or Ctrl/Cmd+K to search
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             if (toolModal.classList.contains('active')) closeModal();
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Cargar datos
+    // Load data
     fetch('data/tools.json')
         .then(response => response.json())
         .then(data => {
@@ -78,9 +78,9 @@ document.addEventListener('DOMContentLoaded', () => {
             init();
         })
         .catch(err => {
-            console.error('Error cargando herramientas:', err);
+            console.error('Error loading tools:', err);
             allTools = [];
-            if (resultsCount) resultsCount.textContent = '0 herramientas';
+            if (resultsCount) resultsCount.textContent = '0 tools';
         });
 
     function init() {
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderCategories() {
         const counts = allTools.reduce((acc, tool) => {
-            const cat = tool.categoria || 'Otros';
+            const cat = tool.categoria || 'Other';
             acc[cat] = (acc[cat] || 0) + 1;
             return acc;
         }, {});
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const label = document.createElement('span');
             label.className = 'chip-label';
-            label.textContent = cat === 'all' ? 'Todas' : cat;
+            label.textContent = cat === 'all' ? 'All' : cat;
 
             const count = document.createElement('span');
             count.className = 'chip-count';
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const toolsToShow = filteredTools.slice(0, visibleCount);
 
         if (resultsCount) {
-            resultsCount.textContent = `${filteredTools.length} ${filteredTools.length === 1 ? 'herramienta' : 'herramientas'}`;
+            resultsCount.textContent = `${filteredTools.length} ${filteredTools.length === 1 ? 'tool' : 'tools'}`;
         }
 
         if (filteredTools.length === 0) {
@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
             card.style.setProperty('--mouse-y', `${y}%`);
         });
 
-        const newBadge = tool.isNew ? '<span class="badge-new">NUEVA</span>' : '';
+        const newBadge = tool.isNew ? '<span class="badge-new">NEW</span>' : '';
         const tagsHtml = (tool.tags || []).map(tag => `<span class="tag">${tag}</span>`).join('');
 
         card.innerHTML = `
@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return linkWrapper;
     }
 
-    // --- Lógica del Modal y Deep Linking ---
+    // --- Modal & Deep Linking Logic ---
     function handleHashRoute() {
         const hash = window.location.hash.substring(1);
         if (!hash) {
@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 metaPills.push(`<span class="modal-pill accent">${tool.categoria}</span>`);
             }
             if (tool.riesgo) {
-                metaPills.push(`<span class="modal-pill">Riesgo: ${tool.riesgo}</span>`);
+                metaPills.push(`<span class="modal-pill">Risk: ${tool.riesgo}</span>`);
             }
             modalMeta.innerHTML = metaPills.join('');
         }
@@ -259,9 +259,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const labelSpan = modalCopyBtn.querySelector('span');
                 const originalText = labelSpan ? labelSpan.textContent : modalCopyBtn.textContent;
                 if (labelSpan) {
-                    labelSpan.textContent = 'Enlace copiado';
+                    labelSpan.textContent = 'Link copied';
                 } else {
-                    modalCopyBtn.textContent = 'Enlace copiado';
+                    modalCopyBtn.textContent = 'Link copied';
                 }
                 setTimeout(() => {
                     if (labelSpan) {
