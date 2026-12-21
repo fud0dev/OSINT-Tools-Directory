@@ -10696,5 +10696,96 @@
       "disaster response"
     ],
     "fecha_agregado": "2026-12-20"
+  },
+  {
+    "id": 982,
+    "nombre": "ROUTEKEY",
+    "url": "https://github.com/Toolbloxindex/ROUTEKEY",
+    "descripcion": "ROUTEKEY estimates driving video geolocation without GPS by leveraging OpenStreetMap road geometry, delivering accurate global positioning for recorded footage.",
+    "categoria": "GitHub",
+    "tags": [
+      "GPS-free",
+      "OpenStreetMap",
+      "Geolocation"
+    ],
+    "fecha_agregado": "2026-12-21"
+  },
+  {
+    "id": 983,
+    "nombre": "monitor-ciber-chile",
+    "url": "https://github.com/irregbex/monitor-ciber-chile",
+    "descripcion": "Real‑time monitoring tool that aggregates hack, ransomware, and data breach alerts affecting Chile, presented on a map and timeline via a system tray app for Windows, macOS, and Linux.",
+    "categoria": "General OSINT",
+    "tags": [
+      "cybersecurity",
+      "OSINT",
+      "Chile"
+    ],
+    "fecha_agregado": "2026-12-21"
+  },
+  {
+    "id": 984,
+    "nombre": "commitleak",
+    "url": "https://github.com/haccer/commitleak",
+    "descripcion": "commitleak scans a GitHub account to detect exposed email addresses in commit history within seconds.",
+    "categoria": "GitHub",
+    "tags": [
+      "GitHub",
+      "EmailLeak",
+      "OSINT"
+    ],
+    "fecha_agregado": "2026-12-21"
+  },
+  {
+    "id": 985,
+    "nombre": "nickfinder-docs",
+    "url": "https://github.com/excanear/nickfinder-docs",
+    "descripcion": "Comprehensive documentation for NickFinder, covering user guides, evidence verification, and OSINT pivot strategies.",
+    "categoria": "General OSINT",
+    "tags": [
+      "documentation",
+      "OSINT",
+      "NickFinder"
+    ],
+    "fecha_agregado": "2026-12-21"
+  },
+  {
+    "id": 986,
+    "nombre": "terra-mctl",
+    "url": "https://github.com/DraxCodes/terra-mctl",
+    "descripcion": "A real‑time planetary and oceanic telemetry viewer built in Rust that renders 1:1 WGS‑84 maps as a live desktop wallpaper, WebAssembly app, or Wallpaper Engine overlay.",
+    "categoria": "GitHub",
+    "tags": [
+      "EarthVisualization",
+      "Rust",
+      "LiveWallpaper"
+    ],
+    "fecha_agregado": "2026-12-21"
+  },
+  {
+    "id": 987,
+    "nombre": "sitelore",
+    "url": "https://github.com/Ali0x2f/sitelore",
+    "descripcion": "AI‑powered Firefox extension that records all network traffic, API endpoints, and JSON payloads on a site into a local knowledge base, revealing hidden endpoints and fields.",
+    "categoria": "GitHub",
+    "tags": [
+      "AI",
+      "Firefox",
+      "OSINT"
+    ],
+    "fecha_agregado": "2026-12-21"
+  },
+  {
+    "id": 988,
+    "nombre": "clavigr",
+    "url": "https://github.com/Clavigr/clavigr",
+    "descripcion": "clavigr is an LLM-driven cybersecurity platform that provides real-time 3D digital twins for operational visibility. Built as an open-source AGPL-3.0 tool on GitHub.",
+    "categoria": "GitHub",
+    "tags": [
+      "LLM",
+      "Cybersecurity",
+      "Digital Twin"
+    ],
+    "fecha_agregado": "2026-12-21"
   }
 ]
